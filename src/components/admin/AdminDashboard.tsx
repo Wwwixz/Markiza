@@ -1194,6 +1194,7 @@ export function AdminDashboard({
                   { key: "phone_2", label: "Телефон 2" },
                   { key: "phone_3", label: "Телефон 3" },
                   { key: "max_phone", label: "Мессенджер MAX (номер)" },
+                  { key: "max_url", label: "Ссылка на профиль MAX (max.ru/u/...)" },
                   { key: "email_1", label: "Email 1" },
                   { key: "email_2", label: "Email 2" },
                   { key: "city", label: "Город" },

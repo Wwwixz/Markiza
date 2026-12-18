@@ -28,7 +28,7 @@ export default function ContactsPage() {
             Свяжитесь с «{settings.company_name}»
           </h1>
           <p className="mt-3 text-base text-[#66635E]">
-            Работаем в Санкт-Петербурге: бесплатный выезд замерщика, собственное производство и монтаж под ключ.
+            Работаем по всей России: рассчитываем стоимость по вашим размерам, организуем доставку и монтаж. Выезд на замер — бесплатно при заключении договора.
           </p>
         </div>
 
@@ -82,11 +82,20 @@ export default function ContactsPage() {
               Мессенджеры и соцсети
             </h2>
             <div className="mt-3 space-y-2 text-sm">
-              {settings.max_phone && (
+              {settings.max_url ? (
+                <a
+                  href={settings.max_url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block font-semibold text-[#B86B43] hover:underline"
+                >
+                  Написать в MAX →
+                </a>
+              ) : settings.max_phone ? (
                 <div className="font-semibold text-[#181A1B]">
                   MAX: <span className="text-[#B86B43]">{settings.max_phone}</span>
                 </div>
-              )}
+              ) : null}
               {settings.vk_url && (
                 <a href={settings.vk_url} target="_blank" rel="noopener noreferrer" className="block font-semibold text-[#181A1B] hover:text-[#B86B43]">
                   ВКонтакте →
@@ -154,8 +163,8 @@ export default function ContactsPage() {
                   </div>
                 )}
                 <div className="flex justify-between py-2.5">
-                  <dt className="text-[#66635E]">Город</dt>
-                  <dd className="text-right font-semibold text-[#181A1B]">{settings.city}</dd>
+                  <dt className="text-[#66635E]">Регион</dt>
+                  <dd className="text-right font-semibold text-[#181A1B]">{settings.city} и вся Россия</dd>
                 </div>
               </dl>
             </div>

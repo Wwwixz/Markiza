@@ -33,7 +33,7 @@ export default function AboutPage() {
             { icon: Award, num: "10+ лет", text: "опыта в производстве и монтаже систем солнцезащиты" },
             { icon: Globe2, num: "Европа", text: "прямые поставки комплектующих BAT, SIOEN, Dickson, Somfy" },
             { icon: ShieldCheck, num: "до 7 лет", text: "официальная гарантия и постгарантийный сервис" },
-            { icon: CheckCircle2, num: "СПб", text: "производство, бесплатный замер и монтаж под ключ в Санкт-Петербурге" },
+            { icon: CheckCircle2, num: "Вся РФ", text: "расчёт по размерам, производство, монтаж и доставка по всей России" },
           ].map((item) => (
             <div key={item.num} className="rounded-3xl border border-[#E6E1D9] bg-white p-6">
               <item.icon className="h-6 w-6 text-[#B86B43]" />

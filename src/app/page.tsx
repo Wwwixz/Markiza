@@ -31,8 +31,8 @@ const REVIEWS = [
 const STEPS = [
   {
     num: "01",
-    title: "Бесплатный замер и 3D-проект",
-    desc: "Инженер приезжает на объект с образцами тканей, профиля и каталогом RAL, снимает размеры и готовит визуализацию.",
+    title: "Расчёт по размерам и замер",
+    desc: "Присылаете примерные размеры — готовим смету и 3D-визуализацию. Выезд замерщика — бесплатно при заключении договора.",
   },
   {
     num: "02",
@@ -46,8 +46,8 @@ const STEPS = [
   },
   {
     num: "04",
-    title: "Гарантия и сервис",
-    desc: "Официальная гарантия до 7 лет, постгарантийное обслуживание и оперативный выезд мастеров по Санкт-Петербургу.",
+    title: "Гарантия и доставка по РФ",
+    desc: "Официальная гарантия до 7 лет, постгарантийное обслуживание, монтаж и доставка транспортными компаниями по всей России.",
   },
 ];
 
@@ -81,7 +81,7 @@ export default function HomePage() {
           <div className="max-w-2xl">
             <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3.5 py-1.5 text-xs font-medium text-white/90 backdrop-blur-sm">
               <Sparkles className="h-3.5 w-3.5 text-[#E5A785]" />
-              Собственное производство · Санкт-Петербург
+              Собственное производство · Работаем по всей России
             </div>
 
             <h1 className="mt-6 text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-[56px] lg:leading-[1.08]">
@@ -96,7 +96,7 @@ export default function HomePage() {
               <LeadTriggerButton
                 modalOptions={{
                   title: "Рассчитать стоимость конструкции",
-                  subtitle: "При заявке с сайта — 3D дизайн-проект и выезд замерщика бесплатно.",
+                  subtitle: "Пришлите размеры — рассчитаем стоимость. Выезд на замер бесплатно при заключении договора.",
                   source: "Главный экран (Hero)",
                 }}
                 className="inline-flex items-center justify-center rounded-xl bg-[#B86B43] px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-black/20 transition hover:bg-[#A15A35] cursor-pointer"
@@ -117,10 +117,10 @@ export default function HomePage() {
           {/* 4-metric glassmorphic bar */}
           <div className="mt-14 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-white/15 bg-white/10 backdrop-blur-md lg:mt-20 lg:grid-cols-4">
             {[
-              { icon: Compass, title: "Бесплатный замер", sub: "Включая выходные дни" },
+              { icon: Compass, title: "Расчёт по размерам", sub: "Замер бесплатно при договоре" },
               { icon: Sparkles, title: "3D-проект в подарок", sub: "Визуализация в день обращения" },
               { icon: ShieldCheck, title: "Гарантия до 7 лет", sub: "Европейские комплектующие" },
-              { icon: Wrench, title: "Монтаж под ключ", sub: "Изготовление от 3 дней" },
+              { icon: Wrench, title: "Работаем по всей РФ", sub: "Изготовление от 3 дней" },
             ].map((item) => (
               <div key={item.title} className="bg-[#181A1B]/55 px-5 py-4">
                 <div className="flex items-center gap-2.5 text-sm font-semibold text-white">
@@ -477,9 +477,9 @@ export default function HomePage() {
 
             <ul className="mt-6 space-y-2.5 text-sm text-[#181A1B]">
               {[
-                "Бесплатный выезд замерщика",
-                "3D дизайн-проект при заявке с сайта",
-                "Прямые цены производителя без посредников",
+                "Быстрый расчёт стоимости по вашим размерам",
+                "Выезд на замер — бесплатно при заключении договора",
+                "Прямые цены производителя, доставка по всей России",
               ].map((item) => (
                 <li key={item} className="flex items-center gap-2.5">
                   <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#B86B43]/15 text-[#B86B43]">

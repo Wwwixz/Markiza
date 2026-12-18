@@ -93,8 +93,8 @@ export function SiteHeader({ settings }: { settings: SiteSettings }) {
             type="button"
             onClick={() =>
               openLeadModal({
-                title: "Заказать бесплатный замер",
-                subtitle: "Приедем в удобное время, привезём образцы тканей и профиля, подготовим 3D-проект.",
+                title: "Заказать расчёт или замер",
+                subtitle: "Пришлите размеры для расчёта стоимости. Выезд на замер — бесплатно при заключении договора.",
                 source: "Шапка сайта",
               })
             }
@@ -165,7 +165,8 @@ export function SiteHeader({ settings }: { settings: SiteSettings }) {
               onClick={() => {
                 setMobileOpen(false);
                 openLeadModal({
-                  title: "Заказать бесплатный замер",
+                  title: "Заказать расчёт или замер",
+                  subtitle: "Пришлите размеры для расчёта стоимости. Выезд на замер — бесплатно при заключении договора.",
                   source: "Мобильное меню",
                 });
               }}

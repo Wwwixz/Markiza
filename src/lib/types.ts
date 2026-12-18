@@ -87,6 +87,7 @@ export interface SiteSettings {
   address: string;
   work_hours: string;
   max_phone: string;
+  max_url: string;
   vk_url: string;
   telegram_url: string;
   whatsapp_url: string;

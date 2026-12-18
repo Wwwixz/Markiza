@@ -24,16 +24,16 @@ export function SiteFooter({
               Производство, продажа и монтаж алюминиевых пергол, маркиз, гильотинного и раздвижного остекления террас с автоматикой Somfy.
             </p>
             <div className="mt-5 flex flex-wrap gap-2">
-              {settings.max_phone && (
+              {(settings.max_url || settings.max_phone) && (
                 <a
-                  href={`https://max.ru/`}
+                  href={settings.max_url || "https://max.ru/"}
                   target="_blank"
                   rel="noopener noreferrer"
-                  title={`MAX: ${settings.max_phone}`}
+                  title={settings.max_phone ? `MAX: ${settings.max_phone}` : "Написать в MAX"}
                   className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-medium text-white/90 transition hover:border-[#B86B43] hover:text-white"
                 >
                   <MessageCircle className="h-3.5 w-3.5 text-[#B86B43]" />
-                  MAX ({settings.max_phone})
+                  Написать в MAX
                 </a>
               )}
               {settings.vk_url && (
