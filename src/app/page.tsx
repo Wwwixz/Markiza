@@ -47,7 +47,7 @@ const STEPS = [
   {
     num: "04",
     title: "Гарантия и сервис",
-    desc: "Официальная гарантия до 7 лет, постгарантийное обслуживание и оперативная доставка по всей России.",
+    desc: "Официальная гарантия до 7 лет, постгарантийное обслуживание и оперативный выезд мастеров по Санкт-Петербургу.",
   },
 ];
 
@@ -81,7 +81,7 @@ export default function HomePage() {
           <div className="max-w-2xl">
             <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3.5 py-1.5 text-xs font-medium text-white/90 backdrop-blur-sm">
               <Sparkles className="h-3.5 w-3.5 text-[#E5A785]" />
-              Собственное производство · Доставка и монтаж по всей РФ
+              Собственное производство · Санкт-Петербург
             </div>
 
             <h1 className="mt-6 text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-[56px] lg:leading-[1.08]">

@@ -3,13 +3,12 @@ import { z } from "zod";
 import { getDb, getLeads } from "@/lib/db";
 import { requireAdmin } from "@/lib/auth";
 import { notifyNewLead } from "@/lib/notifications";
-import { validateEmailStrict, validatePhoneValue, type PhoneCountryCode } from "@/lib/validation";
+import { validateEmailStrict, validatePhoneValue } from "@/lib/validation";
 
 const LeadSchema = z.object({
   source: z.string().max(120).optional().default("Форма на сайте"),
   name: z.string().trim().min(2, "Укажите имя").max(120),
   phone: z.string().trim().min(7, "Укажите телефон").max(40),
-  phone_country: z.enum(["RU", "BY", "KZ"]).optional(),
   email: z.string().trim().max(120).optional().default(""),
   product_name: z.string().max(200).optional().default(""),
   details: z.record(z.string(), z.string()).optional().default({}),
@@ -34,7 +33,7 @@ export async function POST(request: Request) {
       return NextResponse.json({ ok: true, id: 0 });
     }
 
-    const phoneErr = validatePhoneValue(data.phone, data.phone_country as PhoneCountryCode | undefined);
+    const phoneErr = validatePhoneValue(data.phone);
     if (phoneErr) {
       return NextResponse.json({ error: phoneErr }, { status: 400 });
     }

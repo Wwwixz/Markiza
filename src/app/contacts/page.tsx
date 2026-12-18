@@ -28,7 +28,7 @@ export default function ContactsPage() {
             Свяжитесь с «{settings.company_name}»
           </h1>
           <p className="mt-3 text-base text-[#66635E]">
-            Работаем в Санкт-Петербурге, Ленинградской области и доставляем конструкции транспортными компаниями по всей России.
+            Работаем в Санкт-Петербурге: бесплатный выезд замерщика, собственное производство и монтаж под ключ.
           </p>
         </div>
 
@@ -154,8 +154,8 @@ export default function ContactsPage() {
                   </div>
                 )}
                 <div className="flex justify-between py-2.5">
-                  <dt className="text-[#66635E]">Регион</dt>
-                  <dd className="text-right font-semibold text-[#181A1B]">{settings.city} и вся РФ</dd>
+                  <dt className="text-[#66635E]">Город</dt>
+                  <dd className="text-right font-semibold text-[#181A1B]">{settings.city}</dd>
                 </div>
               </dl>
             </div>

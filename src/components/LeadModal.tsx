@@ -3,7 +3,7 @@
 import React, { createContext, useCallback, useContext, useEffect, useId, useRef, useState } from "react";
 import { CheckCircle2, X } from "lucide-react";
 import { PhoneInput } from "./PhoneInput";
-import { validateEmailStrict, validatePhoneValue, type PhoneCountryCode } from "@/lib/validation";
+import { validateEmailStrict, validatePhoneValue } from "@/lib/validation";
 
 export interface LeadModalOptions {
   title?: string;
@@ -31,7 +31,6 @@ export function LeadModalProvider({ children }: { children: React.ReactNode }) {
   const [opts, setOpts] = useState<LeadModalOptions>({});
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
-  const [phoneCountry, setPhoneCountry] = useState<PhoneCountryCode>("RU");
   const [phoneError, setPhoneError] = useState("");
   const [email, setEmail] = useState("");
   const [emailError, setEmailError] = useState("");
@@ -90,7 +89,7 @@ export function LeadModalProvider({ children }: { children: React.ReactNode }) {
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const pErr = validatePhoneValue(phone, phoneCountry);
+    const pErr = validatePhoneValue(phone);
     const eErr = validateEmailStrict(email);
     setPhoneError(pErr || "");
     setEmailError(eErr || "");
@@ -110,7 +109,6 @@ export function LeadModalProvider({ children }: { children: React.ReactNode }) {
           source: opts.source || "Модальное окно",
           name,
           phone,
-          phone_country: phoneCountry,
           email,
           product_name: opts.productName || "",
           details: opts.details || {},
@@ -239,11 +237,6 @@ export function LeadModalProvider({ children }: { children: React.ReactNode }) {
                   <PhoneInput
                     id="modal-phone"
                     value={phone}
-                    country={phoneCountry}
-                    onCountryChange={(c) => {
-                      setPhoneCountry(c);
-                      setPhoneError("");
-                    }}
                     onChange={(val) => {
                       setPhone(val);
                       if (phoneError) setPhoneError("");

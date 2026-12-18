@@ -140,7 +140,7 @@ function seedIfEmpty(db: DatabaseSync) {
     email_1: "markiza_td@bk.ru",
     email_2: "info@markizatd.ru",
     city: "Санкт-Петербург",
-    address: "Санкт-Петербург (доставка и монтаж по всей России)",
+    address: "Санкт-Петербург",
     work_hours: "Пн–Сб с 8:00 до 20:00",
     max_phone: "+79117773031",
     vk_url: "",

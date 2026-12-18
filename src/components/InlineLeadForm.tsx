@@ -3,12 +3,11 @@
 import React, { useState } from "react";
 import { CheckCircle2 } from "lucide-react";
 import { PhoneInput } from "./PhoneInput";
-import { validatePhoneValue, type PhoneCountryCode } from "@/lib/validation";
+import { validatePhoneValue } from "@/lib/validation";
 
 export function InlineLeadForm({ source = "Форма внизу страницы" }: { source?: string }) {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
-  const [phoneCountry, setPhoneCountry] = useState<PhoneCountryCode>("RU");
   const [phoneError, setPhoneError] = useState("");
   const [comment, setComment] = useState("");
   const [honeypot, setHoneypot] = useState("");
@@ -19,7 +18,7 @@ export function InlineLeadForm({ source = "Форма внизу страниц�
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    const pErr = validatePhoneValue(phone, phoneCountry);
+    const pErr = validatePhoneValue(phone);
     setPhoneError(pErr || "");
     if (pErr) return;
 
@@ -37,7 +36,6 @@ export function InlineLeadForm({ source = "Форма внизу страниц�
           source,
           name,
           phone,
-          phone_country: phoneCountry,
           comment,
           website: honeypot,
         }),
@@ -115,11 +113,6 @@ export function InlineLeadForm({ source = "Форма внизу страниц�
           <PhoneInput
             id="inline-phone"
             value={phone}
-            country={phoneCountry}
-            onCountryChange={(c) => {
-              setPhoneCountry(c);
-              setPhoneError("");
-            }}
             onChange={(val) => {
               setPhone(val);
               if (phoneError) setPhoneError("");

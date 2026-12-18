@@ -68,6 +68,10 @@ export function AdminDashboard({
     setTimeout(() => setToast(""), 3200);
   }
 
+  function scrollToEditor() {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
   async function handleLogout() {
     await fetch("/api/admin/logout", { method: "POST" });
     router.push("/admin/login");
@@ -144,8 +148,8 @@ export function AdminDashboard({
         full_desc: editingProduct.full_desc || "",
         price_from: Number(editingProduct.price_from || 0),
         image_url: editingProduct.image_url || "",
-        specs: editingProduct.specs || [],
-        options: editingProduct.options || [],
+        specs: (editingProduct.specs || []).filter((s) => s.label.trim() || s.value.trim()),
+        options: (editingProduct.options || []).map((s) => s.trim()).filter(Boolean),
         media: editingProduct.media || [],
         is_featured: Boolean(editingProduct.is_featured),
         is_active: editingProduct.is_active !== 0,
@@ -748,12 +752,12 @@ export function AdminDashboard({
                     Доступные опции (каждая с новой строки)
                   </label>
                   <textarea
-                    rows={3}
+                    rows={4}
                     value={(editingProduct.options || []).join("\n")}
                     onChange={(e) =>
                       setEditingProduct({
                         ...editingProduct,
-                        options: e.target.value.split("\n").map((s) => s.trim()).filter(Boolean),
+                        options: e.target.value.split("\n"),
                       })
                     }
                     className="w-full rounded-xl border border-[#E6E1D9] px-3.5 py-2.5 text-sm"
@@ -821,7 +825,10 @@ export function AdminDashboard({
                     <div className="mt-auto flex items-center gap-2 pt-4">
                       <button
                         type="button"
-                        onClick={() => setEditingProduct(p)}
+                        onClick={() => {
+                          setEditingProduct(p);
+                          scrollToEditor();
+                        }}
                         className="flex-1 rounded-xl bg-[#F7F5F2] py-2 text-xs font-semibold hover:bg-[#181A1B] hover:text-white cursor-pointer"
                       >
                         Редактировать
@@ -967,7 +974,10 @@ export function AdminDashboard({
                   <div className="flex gap-1.5">
                     <button
                       type="button"
-                      onClick={() => setEditingCategory(cat)}
+                      onClick={() => {
+                        setEditingCategory(cat);
+                        scrollToEditor();
+                      }}
                       className="rounded-xl bg-[#F7F5F2] px-3 py-2 text-xs font-semibold hover:bg-[#181A1B] hover:text-white cursor-pointer"
                     >
                       Изм.
@@ -1148,7 +1158,10 @@ export function AdminDashboard({
                     <div className="mt-4 flex gap-2">
                       <button
                         type="button"
-                        onClick={() => setEditingProject(pr)}
+                        onClick={() => {
+                          setEditingProject(pr);
+                          scrollToEditor();
+                        }}
                         className="flex-1 rounded-xl bg-[#F7F5F2] py-2 text-xs font-semibold hover:bg-[#181A1B] hover:text-white cursor-pointer"
                       >
                         Редактировать
