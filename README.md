@@ -5,11 +5,3 @@
 ## Документация в репозитории
 - [TZ.md](./TZ.md) — Техническое задание (включая целевую архитектуру бэкенда на Java 21 + Spring Boot 3)
 - [DEPLOY.md](./DEPLOY.md) — Инструкция по локальному запуску и выкладке на VPS (Docker Compose + Caddy)
-
-## Быстрый локальный запуск
-```bash
-npm install
-npm run dev
-```
-- Сайт: http://localhost:3000
-- Админ-панель: http://localhost:3000/admin (`admin` / `markiza2026` — смените в настройках или `.env`)
