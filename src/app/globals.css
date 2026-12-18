@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-anthracite: #181a1b;
+  --color-anthracite-soft: #242729;
+  --color-stone-bg: #f7f5f2;
+  --color-stone-card: #ffffff;
+  --color-stone-border: #e6e1d9;
+  --color-bronze: #b86b43;
+  --color-bronze-hover: #a15a35;
+  --color-muted: #66635e;
+  --font-sans: var(--font-manrope), "Manrope", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-stone-bg);
+    color: var(--color-anthracite);
+  }
+
+  body {
+    overflow-x: clip;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+}
+
+/* Modern Web Guidance: Native <dialog> scroll containment & backdrop */
+dialog:modal {
+  overscroll-behavior: contain;
+  margin: auto;
+  max-height: calc(100dvh - 2rem);
+}
+
+dialog::backdrop {
+  background-color: rgba(24, 26, 27, 0.62);
+  backdrop-filter: blur(4px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Modern Web Guidance: Post-interaction form validation (:user-invalid) */
+.field-input:is(:user-invalid, .user-invalid-fallback) {
+  border-color: #c93b2b;
+  background-color: #fdf3f2;
+}
+
+.field-input:is(:user-invalid, .user-invalid-fallback) + .field-error {
+  display: block;
+}
+
+.field-error {
+  display: none;
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}

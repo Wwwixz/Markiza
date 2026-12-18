@@ -1,0 +1,12 @@
+node_modules/
+.next/
+out/
+.env
+.env.local
+data/
+public/uploads/
+!public/uploads/.gitkeep
+*.db
+*.db-wal
+*.db-shm
+.DS_Store
