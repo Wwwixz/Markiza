@@ -39,6 +39,20 @@ const STATUS_LABELS: Record<LeadStatus, { label: string; color: string }> = {
   archived: { label: "Архив", color: "bg-stone-200 text-stone-600" },
 };
 
+function getLeadTypeBadge(lead: Lead): { label: string; color: string } {
+  const src = (lead.source || "").toLowerCase();
+  if (src.includes("карточка товара") || src.includes("страница категории")) {
+    return { label: "По товару", color: "bg-sky-50 text-sky-800 border border-sky-200" };
+  }
+  if (src.includes("калькулятор")) {
+    return { label: "Калькулятор", color: "bg-violet-50 text-violet-800 border border-violet-200" };
+  }
+  if (src.includes("шапка") || src.includes("мобильное меню") || src.includes("монтаж")) {
+    return { label: "Замер / выезд", color: "bg-emerald-50 text-emerald-800 border border-emerald-200" };
+  }
+  return { label: "Обратная связь", color: "bg-stone-100 text-stone-700 border border-stone-200" };
+}
+
 export function AdminDashboard({
   username,
   initialLeads,
@@ -49,6 +63,7 @@ export function AdminDashboard({
 }: Props) {
   const router = useRouter();
   const [tab, setTab] = useState<Tab>("leads");
+  const [leadFilter, setLeadFilter] = useState<"active" | "all" | LeadStatus>("active");
   const [leads, setLeads] = useState<Lead[]>(initialLeads);
   const [categories, setCategories] = useState<Category[]>(initialCategories);
   const [products, setProducts] = useState<Product[]>(initialProducts);
@@ -109,6 +124,18 @@ export function AdminDashboard({
     if (res.ok) {
       setLeads((prev) => prev.map((l) => (l.id === id ? { ...l, status } : l)));
       showToast("Статус заявки обновлён");
+    }
+  }
+
+  async function updateLeadNotes(id: number, notes: string) {
+    const res = await fetch(`/api/admin/leads/${id}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ notes }),
+    });
+    if (res.ok) {
+      setLeads((prev) => prev.map((l) => (l.id === id ? { ...l, notes } : l)));
+      showToast("Заметка сохранена");
     }
   }
 
@@ -290,6 +317,16 @@ export function AdminDashboard({
   }
 
   const newLeadsCount = leads.filter((l) => l.status === "new").length;
+  const activeLeadsCount = leads.filter((l) => l.status === "new" || l.status === "in_progress").length;
+  const inProgressCount = leads.filter((l) => l.status === "in_progress").length;
+  const doneCount = leads.filter((l) => l.status === "done").length;
+  const archivedCount = leads.filter((l) => l.status === "archived").length;
+
+  const filteredLeads = leads.filter((l) => {
+    if (leadFilter === "all") return true;
+    if (leadFilter === "active") return l.status === "new" || l.status === "in_progress";
+    return l.status === leadFilter;
+  });
 
   return (
     <div className="min-h-dvh bg-[#F7F5F2] text-[#181A1B]">
@@ -371,23 +408,59 @@ export function AdminDashboard({
         {/* ================= LEADS TAB ================= */}
         {tab === "leads" && (
           <div className="space-y-4">
-            <div className="flex items-center justify-between">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <h1 className="text-2xl font-extrabold">Поступившие заявки ({leads.length})</h1>
             </div>
 
-            {leads.length === 0 ? (
+            {/* Status filter pills */}
+            <div className="flex flex-wrap gap-2">
+              {[
+                { id: "active" as const, label: "Активные", count: activeLeadsCount },
+                { id: "new" as const, label: "Новые", count: newLeadsCount },
+                { id: "in_progress" as const, label: "В работе", count: inProgressCount },
+                { id: "done" as const, label: "Завершённые", count: doneCount },
+                { id: "archived" as const, label: "Архив", count: archivedCount },
+                { id: "all" as const, label: "Все", count: leads.length },
+              ].map((f) => (
+                <button
+                  key={f.id}
+                  type="button"
+                  onClick={() => setLeadFilter(f.id)}
+                  className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition cursor-pointer ${
+                    leadFilter === f.id
+                      ? "bg-[#181A1B] text-white"
+                      : "border border-[#E6E1D9] bg-white text-[#181A1B] hover:border-[#B86B43]"
+                  }`}
+                >
+                  <span>{f.label}</span>
+                  <span
+                    className={`rounded-full px-1.5 py-0.5 text-[10px] font-bold ${
+                      leadFilter === f.id ? "bg-[#B86B43] text-white" : "bg-[#F7F5F2] text-[#66635E]"
+                    }`}
+                  >
+                    {f.count}
+                  </span>
+                </button>
+              ))}
+            </div>
+
+            {filteredLeads.length === 0 ? (
               <div className="rounded-3xl border border-[#E6E1D9] bg-white p-10 text-center text-sm text-[#66635E]">
-                Заявок пока нет. Все обращения с форм сайта будут появляться здесь и дублироваться на почту.
+                {leads.length === 0
+                  ? "Заявок пока нет. Все обращения с форм сайта будут появляться здесь и дублироваться на почту."
+                  : "В этой категории пока нет заявок."}
               </div>
             ) : (
               <div className="space-y-4">
-                {leads.map((lead) => (
+                {filteredLeads.map((lead) => {
+                  const typeBadge = getLeadTypeBadge(lead);
+                  return (
                   <div
                     key={lead.id}
-                    className="rounded-2xl border border-[#E6E1D9] bg-white p-5 shadow-xs"
+                    className="overflow-hidden rounded-2xl border border-[#E6E1D9] bg-white p-5 shadow-xs"
                   >
-                    <div className="flex flex-wrap items-start justify-between gap-4">
-                      <div>
+                    <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+                      <div className="min-w-0 flex-1">
                         <div className="flex flex-wrap items-center gap-2">
                           <span className="text-xs font-bold text-[#66635E]">#{lead.id}</span>
                           <span
@@ -397,38 +470,64 @@ export function AdminDashboard({
                           >
                             {STATUS_LABELS[lead.status]?.label || lead.status}
                           </span>
-                          <span className="text-xs text-[#66635E]">{lead.source}</span>
+                          <span className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${typeBadge.color}`}>
+                            {typeBadge.label}
+                          </span>
+                          <span className="break-words [overflow-wrap:anywhere] text-xs text-[#66635E]">
+                            {lead.source}
+                          </span>
                           <span className="text-xs text-[#66635E]">· {formatMskDateTime(lead.created_at)}</span>
                         </div>
                         <div className="mt-2 flex flex-wrap items-baseline gap-x-4 gap-y-1">
-                          <span className="text-lg font-bold">{lead.name}</span>
-                          <a href={`tel:${lead.phone}`} className="text-base font-bold text-[#B86B43] hover:underline">
+                          <span className="break-words [overflow-wrap:anywhere] text-lg font-bold">{lead.name}</span>
+                          <a href={`tel:${lead.phone}`} className="whitespace-nowrap text-base font-bold text-[#B86B43] hover:underline">
                             {lead.phone}
                           </a>
-                          {lead.email && <span className="text-sm text-[#66635E]">{lead.email}</span>}
+                          {lead.email && (
+                            <span className="break-all text-sm text-[#66635E]">{lead.email}</span>
+                          )}
                         </div>
                         {lead.product_name && (
-                          <div className="mt-2 text-sm font-semibold text-[#181A1B]">
+                          <div className="mt-2 break-words [overflow-wrap:anywhere] text-sm font-semibold text-[#181A1B]">
                             Система: {lead.product_name}
                           </div>
                         )}
                         {lead.details && Object.keys(lead.details).length > 0 && (
-                          <div className="mt-1 flex flex-wrap gap-2">
+                          <div className="mt-1.5 flex flex-wrap gap-2">
                             {Object.entries(lead.details).map(([k, v]) => (
-                              <span key={k} className="rounded-lg bg-[#F7F5F2] px-2.5 py-1 text-xs text-[#181A1B]">
+                              <span key={k} className="break-words [overflow-wrap:anywhere] rounded-lg bg-[#F7F5F2] px-2.5 py-1 text-xs text-[#181A1B]">
                                 {k}: <strong>{v}</strong>
                               </span>
                             ))}
                           </div>
                         )}
                         {lead.comment && (
-                          <p className="mt-2 rounded-xl bg-[#F7F5F2]/80 p-3 text-sm text-[#181A1B]/85">
+                          <p className="mt-2 whitespace-pre-wrap break-words [overflow-wrap:anywhere] rounded-xl bg-[#F7F5F2]/80 p-3 text-sm text-[#181A1B]/85">
                             {lead.comment}
                           </p>
                         )}
+                        <div className="mt-3 flex items-center gap-2">
+                          <input
+                            type="text"
+                            defaultValue={lead.notes || ""}
+                            placeholder="Заметка для себя (например: перезвонить весной, VIP-клиент)..."
+                            onBlur={(e) => {
+                              const next = e.target.value.trim();
+                              if (next !== (lead.notes || "").trim()) {
+                                updateLeadNotes(lead.id, next);
+                              }
+                            }}
+                            onKeyDown={(e) => {
+                              if (e.key === "Enter") {
+                                e.currentTarget.blur();
+                              }
+                            }}
+                            className="w-full max-w-lg rounded-xl border border-dashed border-[#E6E1D9] bg-transparent px-3 py-1.5 text-xs text-[#181A1B] placeholder:text-[#66635E]/70 outline-none transition focus:border-[#B86B43] focus:bg-[#F7F5F2]/50"
+                          />
+                        </div>
                       </div>
 
-                      <div className="flex items-center gap-2">
+                      <div className="flex shrink-0 items-center gap-2">
                         <select
                           value={lead.status}
                           onChange={(e) => updateLeadStatus(lead.id, e.target.value as LeadStatus)}
@@ -450,7 +549,8 @@ export function AdminDashboard({
                       </div>
                     </div>
                   </div>
-                ))}
+                  );
+                })}
               </div>
             )}
           </div>

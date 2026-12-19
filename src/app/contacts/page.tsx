@@ -132,7 +132,7 @@ export default function ContactsPage() {
           <div className="rounded-3xl border border-[#E6E1D9] bg-white p-6 sm:p-10 lg:col-span-7">
             <h2 className="text-2xl font-bold text-[#181A1B]">Написать нам</h2>
             <p className="mt-2 text-sm text-[#66635E]">
-              Заявка автоматически дублируется на почту менеджера и в нашу CRM — ответим оперативно.
+              Оставьте контакты и опишите задачу — свяжемся с вами в рабочее время, проконсультируем и рассчитаем стоимость.
             </p>
             <div className="mt-6">
               <InlineLeadForm source="Страница контактов" />

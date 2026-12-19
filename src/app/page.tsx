@@ -1,6 +1,6 @@
 import React from "react";
 import Link from "next/link";
-import { ArrowRight, Check, Compass, ShieldCheck, Sparkles, Wrench } from "lucide-react";
+import { ArrowRight, Check, Compass, MessageCircle, ShieldCheck, Sparkles, Wrench } from "lucide-react";
 import { getCategories, getProducts, getProjects, getSettings } from "@/lib/db";
 import { formatPrice, cleanPhoneHref } from "@/lib/format";
 import { PublicShell } from "@/components/PublicShell";
@@ -500,10 +500,17 @@ export default function HomePage() {
                 </a>
               )}
               <div className="mt-1 text-xs text-[#66635E]">{settings.work_hours}</div>
-              {settings.max_phone && (
-                <div className="mt-3 inline-flex items-center gap-2 rounded-lg bg-[#F7F5F2] px-3 py-1.5 text-xs font-medium text-[#181A1B]">
-                  Мессенджер MAX: <span className="font-bold text-[#B86B43]">{settings.max_phone}</span>
-                </div>
+              {(settings.max_url || settings.max_phone) && (
+                <a
+                  href={settings.max_url || "https://max.ru/"}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title={settings.max_phone ? `MAX: ${settings.max_phone}` : "Написать в MAX"}
+                  className="mt-4 inline-flex items-center gap-2 rounded-xl border border-[#E6E1D9] bg-[#F7F5F2] px-4 py-2.5 text-xs font-semibold text-[#181A1B] transition hover:border-[#B86B43] hover:text-[#B86B43]"
+                >
+                  <MessageCircle className="h-4 w-4 text-[#B86B43]" />
+                  Написать в MAX
+                </a>
               )}
             </div>
           </div>

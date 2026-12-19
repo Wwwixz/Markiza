@@ -1,6 +1,6 @@
 import React from "react";
 import Link from "next/link";
-import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { Mail, MapPin, Phone } from "lucide-react";
 import type { Category, SiteSettings } from "@/lib/types";
 import { cleanPhoneHref } from "@/lib/format";
 
@@ -23,50 +23,40 @@ export function SiteFooter({
             <p className="mt-3 text-sm leading-relaxed text-white/65">
               Производство, продажа и монтаж алюминиевых пергол, маркиз, гильотинного и раздвижного остекления террас с автоматикой Somfy.
             </p>
-            <div className="mt-5 flex flex-wrap gap-2">
-              {(settings.max_url || settings.max_phone) && (
-                <a
-                  href={settings.max_url || "https://max.ru/"}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  title={settings.max_phone ? `MAX: ${settings.max_phone}` : "Написать в MAX"}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-medium text-white/90 transition hover:border-[#B86B43] hover:text-white"
-                >
-                  <MessageCircle className="h-3.5 w-3.5 text-[#B86B43]" />
-                  Написать в MAX
-                </a>
-              )}
-              {settings.vk_url && (
-                <a
-                  href={settings.vk_url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center rounded-lg border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-medium text-white/90 transition hover:border-[#B86B43]"
-                >
-                  ВКонтакте
-                </a>
-              )}
-              {settings.telegram_url && (
-                <a
-                  href={settings.telegram_url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center rounded-lg border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-medium text-white/90 transition hover:border-[#B86B43]"
-                >
-                  Telegram
-                </a>
-              )}
-              {settings.whatsapp_url && (
-                <a
-                  href={settings.whatsapp_url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center rounded-lg border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-medium text-white/90 transition hover:border-[#B86B43]"
-                >
-                  WhatsApp
-                </a>
-              )}
-            </div>
+            {(settings.vk_url || settings.telegram_url || settings.whatsapp_url) && (
+              <div className="mt-5 flex flex-wrap gap-2">
+                {settings.vk_url && (
+                  <a
+                    href={settings.vk_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center rounded-lg border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-medium text-white/90 transition hover:border-[#B86B43]"
+                  >
+                    ВКонтакте
+                  </a>
+                )}
+                {settings.telegram_url && (
+                  <a
+                    href={settings.telegram_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center rounded-lg border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-medium text-white/90 transition hover:border-[#B86B43]"
+                  >
+                    Telegram
+                  </a>
+                )}
+                {settings.whatsapp_url && (
+                  <a
+                    href={settings.whatsapp_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center rounded-lg border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-medium text-white/90 transition hover:border-[#B86B43]"
+                  >
+                    WhatsApp
+                  </a>
+                )}
+              </div>
+            )}
           </div>
 
           {/* Col 2: Catalog */}

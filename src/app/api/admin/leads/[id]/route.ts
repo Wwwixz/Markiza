@@ -37,6 +37,15 @@ export async function DELETE(
     const { id } = await context.params;
     const db = getDb();
     db.prepare("DELETE FROM leads WHERE id = ?").run(Number(id));
+
+    // Reset autoincrement sequence so deleting all leads restarts numbering at #1
+    const row = db.prepare("SELECT COALESCE(MAX(id), 0) as maxId FROM leads").get() as { maxId: number };
+    if (row.maxId === 0) {
+      db.prepare("DELETE FROM sqlite_sequence WHERE name = 'leads'").run();
+    } else {
+      db.prepare("UPDATE sqlite_sequence SET seq = ? WHERE name = 'leads'").run(row.maxId);
+    }
+
     return NextResponse.json({ ok: true });
   } catch (err) {
     if (err instanceof Error && err.message === "UNAUTHORIZED") {
